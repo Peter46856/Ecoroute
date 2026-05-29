@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from .social import router as social_router
 from .models import VEHICLE_PROFILES
 
 from .routing import calculate_energy_consumption, joules_to_fuel
@@ -33,7 +33,7 @@ app.add_middleware(
     allow_headers=["*"],              # Allows all headers
 )
 
-
+app.include_router(social_router)
 
 def haversine_distance(lat1, lon1, lat2, lon2):
 
